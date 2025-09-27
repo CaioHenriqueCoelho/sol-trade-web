@@ -1,0 +1,42 @@
+<div class="surface-ground min-h-screen flex align-items-center justify-content-center">
+  <div class="w-full sm:w-30rem p-4">
+    <p-card class="shadow-2">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-column gap-4 mt-3">
+        <div class="p-inputgroup">
+          <span class="p-inputgroup-addon">
+            <i class="pi pi-envelope"></i>
+          </span>
+          <input
+            pInputText
+            id="email"
+            formControlName="email"
+            type="email"
+            placeholder="Email"
+            class="w-full"
+          />
+        </div>
+
+        <div class="p-inputgroup ">
+          <span class="p-inputgroup-addon">
+            <i class="pi pi-lock"></i>
+          </span>
+          <input
+            pPassword
+            id="password"
+            formControlName="password"
+            placeholder="Senha"
+            class="w-full"
+            [feedback]="false"
+          />
+        </div>
+        <button
+          pButton
+          type="submit"
+          label="Entrar"
+          class="w-20"
+          [disabled]="form.invalid"
+        ></button>
+      </form>
+    </p-card>
+  </div>
+</div>
